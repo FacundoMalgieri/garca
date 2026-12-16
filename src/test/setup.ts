@@ -1,4 +1,4 @@
-import "@testing-library/jest-dom";
+import "@testing-library/jest-dom/vitest";
 
 // jsdom no implementa IntersectionObserver; lo usan los hooks de scroll-reveal
 // de la landing (useScrollReveal / useSectionVisible).

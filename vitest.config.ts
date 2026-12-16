@@ -1,13 +1,15 @@
-import react from "@vitejs/plugin-react";
+import babel from "@rolldown/plugin-babel";
+import react, { reactCompilerPreset } from "@vitejs/plugin-react";
 import path from "path";
 import { configDefaults, defineConfig } from "vitest/config";
 
 export default defineConfig({
   plugins: [
-    react({
-      babel: {
-        plugins: [["babel-plugin-react-compiler"]],
-      },
+    react(),
+    // plugin-react 6 dropped its `babel` option; the React Compiler now runs
+    // through @rolldown/plugin-babel with the preset plugin-react exports.
+    babel({
+      presets: [reactCompilerPreset()],
     }),
   ],
   test: {

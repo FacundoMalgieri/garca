@@ -84,8 +84,9 @@ describe("LoadingSplash", () => {
       vi.advanceTimersByTime(350);
     });
 
-    // The third dot should now be active (wider) - checking inline style
-    expect(dots[2]).toHaveStyle({ width: "2rem" });
+    // The third dot should now be active (wider). Read the inline style
+    // directly: jsdom 31 resolves rem to px in getComputedStyle.
+    expect(dots[2].style.width).toBe("2rem");
   });
 
   it("auto-advances tips after 5 seconds", () => {
@@ -94,7 +95,7 @@ describe("LoadingSplash", () => {
     const dots = screen.getAllByRole("button", { name: /Ver tip/i });
 
     // First tip should be active - checking inline style
-    expect(dots[0]).toHaveStyle({ width: "2rem" });
+    expect(dots[0].style.width).toBe("2rem");
 
     // Advance time by 5 seconds
     act(() => {
@@ -107,7 +108,7 @@ describe("LoadingSplash", () => {
     });
 
     // Second tip should now be active - checking inline style
-    expect(dots[1]).toHaveStyle({ width: "2rem" });
+    expect(dots[1].style.width).toBe("2rem");
   });
 
   it("renders the logo image", () => {

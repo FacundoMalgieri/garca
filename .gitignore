@@ -113,3 +113,6 @@ docs/
 # Lista de datos personales que los git hooks usan para bloquear commits.
 # Nunca se versiona: es justamente lo que no puede publicarse.
 .claude/private-values.txt
+
+# vitest 5 artifacts (attachments, html/json reports)
+.vitest/
