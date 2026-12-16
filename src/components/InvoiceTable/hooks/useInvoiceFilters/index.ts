@@ -3,6 +3,7 @@ import { useCallback, useMemo, useState } from "react";
 import type { AFIPInvoice } from "@/types/afip-scraper";
 
 import type { FilterState, SortDirection, SortField } from "../../types";
+import { formatInvoiceType } from "../../utils/formatters";
 
 interface UseInvoiceFiltersReturn {
   filters: FilterState;
@@ -35,7 +36,7 @@ export function useInvoiceFilters(invoices: AFIPInvoice[]): UseInvoiceFiltersRet
 
   // Get unique invoice types for filter dropdown
   const uniqueTypes = useMemo(() => {
-    const types = new Set(invoices.map((inv) => inv.tipo));
+    const types = new Set(invoices.map((inv) => formatInvoiceType(inv.tipo)));
     return Array.from(types).sort();
   }, [invoices]);
 
@@ -67,7 +68,7 @@ export function useInvoiceFilters(invoices: AFIPInvoice[]): UseInvoiceFiltersRet
     }
 
     if (filterTipo !== "all") {
-      filtered = filtered.filter((inv) => inv.tipo === filterTipo);
+      filtered = filtered.filter((inv) => formatInvoiceType(inv.tipo) === filterTipo);
     }
 
     if (filterMoneda !== "all") {
@@ -106,7 +107,7 @@ export function useInvoiceFilters(invoices: AFIPInvoice[]): UseInvoiceFiltersRet
 
         switch (sortField) {
           case "tipo":
-            comparison = a.tipo.localeCompare(b.tipo);
+            comparison = formatInvoiceType(a.tipo).localeCompare(formatInvoiceType(b.tipo));
             break;
           case "numero":
             comparison = a.numeroCompleto.localeCompare(b.numeroCompleto);

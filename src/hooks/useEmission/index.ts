@@ -217,7 +217,7 @@ export function useEmission(): UseEmissionReturn {
         const esNC = target.kind === "notaCreditoC";
         const afipInvoice: AFIPInvoice & { emittedByGarca: true } = {
           fecha: todayStr,
-          tipo: esNC ? "NOTA DE CREDITO C" : "FACTURA C",
+          tipo: esNC ? "Nota de Crédito C" : "Factura C",
           tipoComprobante: esNC ? TIPO_OFICIAL.notaCreditoC : TIPO_OFICIAL.facturaC,
           puntoVenta: Number(emissionResult.puntoVenta),
           numero,

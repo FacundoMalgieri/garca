@@ -1,11 +1,20 @@
 import { getUserFacingError } from "@/lib/errors/user-message";
 
 /**
+ * Lo que guardaba GARCA al emitir antes de usar el mismo texto que ARCA. Esas facturas siguen en
+ * el localStorage de quien las emitió, así que se normalizan al mostrarlas.
+ */
+const TIPOS_EMITIDOS_LEGACY: Record<string, string> = {
+  "FACTURA C": "Factura C",
+  "NOTA DE CREDITO C": "Nota de Crédito C",
+};
+
+/**
  * Formats invoice type for display.
- * Converts "Factura de Exportación E" to "Factura E".
+ * Converts "Factura de Exportación E" to "Factura E" and the legacy uppercase types to ARCA's.
  */
 export function formatInvoiceType(tipo: string): string {
-  return tipo.replace("Factura de Exportación E", "Factura E");
+  return (TIPOS_EMITIDOS_LEGACY[tipo] ?? tipo).replace("Factura de Exportación E", "Factura E");
 }
 
 /**

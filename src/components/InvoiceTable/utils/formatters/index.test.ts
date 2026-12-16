@@ -10,6 +10,11 @@ describe("formatters", () => {
       expect(formatInvoiceType("Factura de Exportación E")).toBe("Factura E");
     });
 
+    it("muestra las emitidas con el texto viejo en mayúsculas igual que ARCA", () => {
+      expect(formatInvoiceType("FACTURA C")).toBe("Factura C");
+      expect(formatInvoiceType("NOTA DE CREDITO C")).toBe("Nota de Crédito C");
+    });
+
     it("should not modify other invoice types", () => {
       expect(formatInvoiceType("Factura A")).toBe("Factura A");
       expect(formatInvoiceType("Factura B")).toBe("Factura B");

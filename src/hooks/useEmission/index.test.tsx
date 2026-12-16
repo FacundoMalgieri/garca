@@ -107,7 +107,7 @@ describe("useEmission", () => {
       { wrapper },
     );
     const original = {
-      fecha: "10/06/2026", tipo: "FACTURA C", tipoComprobante: 11, puntoVenta: 3, numero: 89,
+      fecha: "10/06/2026", tipo: "Factura C", tipoComprobante: 11, puntoVenta: 3, numero: 89,
       numeroCompleto: "0003-00000089", cuitEmisor: "", razonSocialEmisor: "", cuitReceptor: "30707915281",
       razonSocialReceptor: "GSA", importeNeto: 1000, importeIVA: 0, importeTotal: 1000, moneda: "ARS", emittedByGarca: true,
     };
@@ -128,7 +128,7 @@ describe("useEmission", () => {
     // 2) Invoice appendeado al contexto (lo que hace que baje el ingreso)
     const invoices = result.current.ctx.state.invoices;
     const appended = invoices[invoices.length - 1];
-    expect(appended.tipo.toLowerCase()).toContain("nota de credito");
+    expect(appended.tipo).toBe("Nota de Crédito C");
     expect(appended.tipoComprobante).toBe(13);
     expect(appended.moneda).toBe("ARS");
   });
